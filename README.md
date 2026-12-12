@@ -2,7 +2,7 @@
 
 A NeoForge 1.21.1 mod that adds seed-defined planets of limited size. Scan for them from a Launch Pad, suit up, warp over and strip-mine them.
 
-**Status:** beta (0.1.0).
+**Status:** beta (0.1.1).
 
 ## Features
 

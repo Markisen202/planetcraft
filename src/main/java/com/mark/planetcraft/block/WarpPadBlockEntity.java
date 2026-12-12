@@ -134,7 +134,8 @@ public class WarpPadBlockEntity extends BlockEntity {
         targetOverworld = tag.getBoolean("TargetOverworld");
         targetPlanetId = tag.getLong("TargetPlanetId");
         if (tag.contains("Energy")) {
-            energyStorage.receiveEnergy(tag.getInt("Energy"), false);
+            // Restore directly: receiveEnergy would cap this at the per-transfer limit
+            energyStorage.deserializeNBT(registries, tag.get("Energy"));
         }
     }
 }

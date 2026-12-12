@@ -252,7 +252,8 @@ public class LaunchPadBlockEntity extends BlockEntity implements MenuProvider {
             inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
         }
         if (tag.contains("Energy")) {
-            energyStorage.receiveEnergy(tag.getInt("Energy"), false);
+            // Restore directly: receiveEnergy would cap this at the per-transfer limit
+            energyStorage.deserializeNBT(registries, tag.get("Energy"));
         }
     }
 

@@ -109,7 +109,8 @@ public class UniversalWarpPadBlockEntity extends BlockEntity implements MenuProv
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         if (tag.contains("Energy")) {
-            energyStorage.receiveEnergy(tag.getInt("Energy"), false);
+            // Restore directly: receiveEnergy would cap this at the per-transfer limit
+            energyStorage.deserializeNBT(registries, tag.get("Energy"));
         }
     }
 
