@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ANA",
+    "PCP",
+    "H H"
+  ],
+  "key": {
+    "A": {
+      "item": "mekanism:alloy_reinforced"
+    },
+    "N": {
+      "item": "powah:crystal_niotic"
+    },
+    "P": {
+      "item": "alltheores:platinum_ingot"
+    },
+    "C": {
+      "item": "mekanism:advanced_control_circuit"
+    },
+    "H": {
+      "item": "mekanism:hdpe_sheet"
+    }
+  },
+  "result": {
+    "id": "planetcraft:gravity_upgrade_t1",
+    "count": 1
+  }
+}

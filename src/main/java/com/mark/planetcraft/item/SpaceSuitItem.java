@@ -4,7 +4,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -15,16 +14,26 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 
+import java.lang.reflect.Method;
 import java.util.List;
 
 /**
- * Upgradeable Space Suit armor. Full suit + Oxygen/Thermal upgrades protect
- * against non-breathable and extreme-temperature planets.
- * Mekanism's MekaSuit automatically satisfies all Space Suit requirements.
+ * Upgradeable Space Suit armor. Full suit + Oxygen/Thermal/Gravity/Radiation upgrades
+ * protect against planetary hazards.
+ * Mekanism's MekaSuit satisfies Oxygen, Thermal, and Gravity by default, and satisfies
+ * Radiation when Mekanism's Radiation Shielding Unit is installed on its pieces.
  */
 public class SpaceSuitItem extends ArmorItem {
     public static final String TAG_OXYGEN = "HasOxygen";
     public static final String TAG_THERMAL = "HasThermal";
+    public static final String TAG_GRAVITY_T1 = "HasGravityT1";
+    public static final String TAG_GRAVITY_T2 = "HasGravityT2";
+    public static final String TAG_RADIATION = "HasRadiation";
+
+    private static boolean mekReflectInit = false;
+    private static Object mekModuleHelper = null;
+    private static Object mekRadiationModule = null;
+    private static Method mekIsEnabledMethod = null;
 
     public SpaceSuitItem(Holder<ArmorMaterial> material, Type type, Properties properties) {
         super(material, type, properties.stacksTo(1));
@@ -59,6 +68,33 @@ public class SpaceSuitItem extends ArmorItem {
         return id.getNamespace().equals("mekanism") && id.getPath().equals(path);
     }
 
+    private static boolean hasMekaRadiationUnit(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        if (!mekReflectInit) {
+            mekReflectInit = true;
+            try {
+                Class<?> helperClass = Class.forName("mekanism.api.gear.IModuleHelper");
+                mekModuleHelper = helperClass.getField("INSTANCE").get(null);
+                Class<?> modulesClass = Class.forName("mekanism.common.registries.MekanismModules");
+                mekRadiationModule = modulesClass.getField("RADIATION_SHIELDING_UNIT").get(null);
+                Class<?> providerClass = Class.forName("mekanism.api.providers.IModuleDataProvider");
+                mekIsEnabledMethod = helperClass.getMethod("isEnabled", ItemStack.class, providerClass);
+            } catch (Throwable ignored) {
+                mekModuleHelper = null;
+                mekRadiationModule = null;
+                mekIsEnabledMethod = null;
+            }
+        }
+        if (mekModuleHelper == null || mekRadiationModule == null || mekIsEnabledMethod == null) {
+            return false;
+        }
+        try {
+            return Boolean.TRUE.equals(mekIsEnabledMethod.invoke(mekModuleHelper, stack, mekRadiationModule));
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
     public static boolean hasOxygenProtection(Player player) {
         if (isWearingMekaSuit(player)) return true;
         if (!isWearingFullSpaceSuit(player)) return false;
@@ -71,15 +107,45 @@ public class SpaceSuitItem extends ArmorItem {
         return hasUpgrade(player.getItemBySlot(EquipmentSlot.CHEST), TAG_THERMAL);
     }
 
+    public static boolean hasGravityProtection(Player player, int requiredTier) {
+        if (isWearingMekaSuit(player)) return true;
+        if (!isWearingFullSpaceSuit(player)) return false;
+        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
+        if (requiredTier >= 2) {
+            return hasUpgrade(chest, TAG_GRAVITY_T2);
+        }
+        return hasUpgrade(chest, TAG_GRAVITY_T1) || hasUpgrade(chest, TAG_GRAVITY_T2);
+    }
+
+    public static boolean hasRadiationProtection(Player player) {
+        if (isWearingMekaSuit(player)) {
+            return hasMekaRadiationUnit(player.getItemBySlot(EquipmentSlot.HEAD))
+                    && hasMekaRadiationUnit(player.getItemBySlot(EquipmentSlot.CHEST))
+                    && hasMekaRadiationUnit(player.getItemBySlot(EquipmentSlot.LEGS))
+                    && hasMekaRadiationUnit(player.getItemBySlot(EquipmentSlot.FEET));
+        }
+        if (!isWearingFullSpaceSuit(player)) return false;
+        return hasUpgrade(player.getItemBySlot(EquipmentSlot.CHEST), TAG_RADIATION);
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         if (this.getType() == Type.CHESTPLATE) {
             boolean oxy = hasUpgrade(stack, TAG_OXYGEN);
             boolean therm = hasUpgrade(stack, TAG_THERMAL);
+            boolean gravT2 = hasUpgrade(stack, TAG_GRAVITY_T2);
+            boolean gravT1 = hasUpgrade(stack, TAG_GRAVITY_T1);
+            boolean rad = hasUpgrade(stack, TAG_RADIATION);
+
             tooltip.add(Component.literal("Oxygen Module: " + (oxy ? "Installed" : "Missing"))
                     .withStyle(oxy ? ChatFormatting.AQUA : ChatFormatting.DARK_GRAY));
             tooltip.add(Component.literal("Thermal Regulator: " + (therm ? "Installed" : "Missing"))
                     .withStyle(therm ? ChatFormatting.GOLD : ChatFormatting.DARK_GRAY));
+            String gravStatus = gravT2 ? "Tier 2 (T3 & T4)" : (gravT1 ? "Tier 1 (T3 Only)" : "Missing");
+            tooltip.add(Component.literal("Gravity Stabilizer: " + gravStatus)
+                    .withStyle(gravT2 ? ChatFormatting.LIGHT_PURPLE : (gravT1 ? ChatFormatting.BLUE : ChatFormatting.DARK_GRAY)));
+            tooltip.add(Component.literal("Radiation Shielding: " + (rad ? "Installed" : "Missing"))
+                    .withStyle(rad ? ChatFormatting.GREEN : ChatFormatting.DARK_GRAY));
         } else {
             tooltip.add(Component.literal("Wear full Space Suit for planetary life support").withStyle(ChatFormatting.GRAY));
         }

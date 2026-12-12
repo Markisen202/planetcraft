@@ -18,5 +18,8 @@
   "item.planetcraft.space_boots": "Space Suit Boots",
   "item.planetcraft.oxygen_upgrade": "Space Suit Oxygen Module",
   "item.planetcraft.thermal_upgrade": "Space Suit Thermal Regulator",
+  "item.planetcraft.gravity_upgrade_t1": "Space Suit Gravitational Stabilizer (T1)",
+  "item.planetcraft.gravity_upgrade_t2": "Space Suit Gravitational Stabilizer (T2)",
+  "item.planetcraft.radiation_upgrade": "Space Suit Radiation Shielding Module",
   "item.planetcraft.black_hole": "Black Hole"
 }

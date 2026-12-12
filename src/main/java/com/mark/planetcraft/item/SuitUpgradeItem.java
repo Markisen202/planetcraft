@@ -40,7 +40,8 @@ public class SuitUpgradeItem extends Item {
             return InteractionResultHolder.fail(upgradeStack);
         }
 
-        if (SpaceSuitItem.hasUpgrade(chest, upgradeTag)) {
+        if (SpaceSuitItem.hasUpgrade(chest, upgradeTag)
+                || (SpaceSuitItem.TAG_GRAVITY_T1.equals(upgradeTag) && SpaceSuitItem.hasUpgrade(chest, SpaceSuitItem.TAG_GRAVITY_T2))) {
             if (!level.isClientSide()) {
                 player.sendSystemMessage(Component.literal(label + " is already installed!").withStyle(ChatFormatting.YELLOW));
             }

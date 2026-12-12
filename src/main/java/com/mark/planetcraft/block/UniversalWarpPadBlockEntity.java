@@ -81,16 +81,16 @@ public class UniversalWarpPadBlockEntity extends BlockEntity implements MenuProv
             return;
         }
 
-        if (!cfg.archetype().breathable() && !SpaceSuitItem.hasOxygenProtection(player)) {
-            player.sendSystemMessage(Component.literal("Blocked: " + cfg.name() + " is unbreathable. Equip upgraded Space Suit or MekaSuit!")
-                    .withStyle(ChatFormatting.RED));
-            return;
-        }
-
-        if (cfg.isExtremeTemp() && !SpaceSuitItem.hasThermalProtection(player)) {
-            player.sendSystemMessage(Component.literal("Blocked: " + cfg.name() + " has extreme temperature (" + cfg.temperatureC()
-                    + "°C). Equip upgraded Space Suit or MekaSuit!").withStyle(ChatFormatting.RED));
-            return;
+        if (!player.isCreative() && !player.isSpectator()) {
+            boolean missingOxy = !cfg.archetype().breathable() && !SpaceSuitItem.hasOxygenProtection(player);
+            boolean missingTherm = cfg.isExtremeTemp() && !SpaceSuitItem.hasThermalProtection(player);
+            boolean missingGrav = (cfg.tier() == 3 && !SpaceSuitItem.hasGravityProtection(player, 1))
+                    || (cfg.tier() == 4 && !SpaceSuitItem.hasGravityProtection(player, 2));
+            boolean missingRad = cfg.isIrradiated() && !SpaceSuitItem.hasRadiationProtection(player);
+            if (missingOxy || missingTherm || missingGrav || missingRad) {
+                player.sendSystemMessage(Component.literal("Warning: Your suit lacks full protection for " + cfg.name() + "!")
+                        .withStyle(ChatFormatting.YELLOW));
+            }
         }
 
         energyStorage.extractEnergy(cost, false);

@@ -335,11 +335,19 @@ public class LaunchPadScreen extends AbstractContainerScreen<LaunchPadMenu> {
         PlanetConfig cfg = ClientPlanetCache.getConfig(selectedPlanetId);
         Integer depth = ClientPlanetCache.getProbeDepth(selectedPlanetId);
         addWrapped(lines, cfg.name(), wrapWidth, 0x38BDF8);
-        addWrapped(lines, String.format("Sector (%d, %d) - %,d LY", cfg.gx(), cfg.gz(), cfg.distanceLy()), wrapWidth, 0x94A3B8);
+        addWrapped(lines, String.format("Tier %d | Sector (%d, %d) - %,d LY", cfg.tier(), cfg.gx(), cfg.gz(), cfg.distanceLy()), wrapWidth, 0x94A3B8);
         addWrapped(lines, cfg.archetype().displayName(), wrapWidth, 0xE2E8F0);
         addWrapped(lines, String.format("Size: %,dx%,d", cfg.sizeBlocks(), cfg.sizeBlocks()), wrapWidth, 0xCBD5E1);
         addWrapped(lines, String.format("Gravity: %.2fg | Temp: %dC", cfg.gravity(), cfg.temperatureC()), wrapWidth, 0xCBD5E1);
         addWrapped(lines, "Gas: " + cfg.archetype().gasComposition(), wrapWidth, 0xA5F3FC);
+        if (cfg.isIrradiated()) {
+            addWrapped(lines, "Hazard: High Radiation", wrapWidth, 0x4ADE80);
+        }
+        if (cfg.tier() == 3) {
+            addWrapped(lines, "Gravity: Heavy (Stabilizer T1+)", wrapWidth, 0xFACC15);
+        } else if (cfg.tier() == 4) {
+            addWrapped(lines, "Gravity: Crushing (Stabilizer T2)", wrapWidth, 0xF87171);
+        }
         addWrapped(lines, "Surface: " + cfg.surfaceBlock().getName().getString(), wrapWidth, 0xCBD5E1);
 
         if (depth == null || depth <= 0) {

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HPH",
+    "LCL",
+    "HTH"
+  ],
+  "key": {
+    "H": {
+      "item": "mekanism:hdpe_sheet"
+    },
+    "P": {
+      "item": "mekanism:pellet_polonium"
+    },
+    "L": {
+      "item": "alltheores:lead_block"
+    },
+    "C": {
+      "item": "mekanism:ultimate_control_circuit"
+    },
+    "T": {
+      "item": "planetcraft:thermal_upgrade"
+    }
+  },
+  "result": {
+    "id": "planetcraft:radiation_upgrade",
+    "count": 1
+  }
+}

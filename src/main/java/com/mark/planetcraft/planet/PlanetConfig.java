@@ -9,7 +9,7 @@ import java.util.Random;
 /**
  * Deterministic planet configuration derived from (worldSeed, planetId).
  * Maps planetId <-> 2D galaxy coordinates (gx, gz) around Overworld (0, 0),
- * with bounded planet size between 1,000x1,000 and 64,000x64,000 blocks.
+ * with tiered planet sizes from <16k (T1) up to 256k x 256k (T4).
  */
 public record PlanetConfig(
         long planetId,
@@ -18,6 +18,7 @@ public record PlanetConfig(
         int gx,
         int gz,
         int distanceLy,
+        int tier,
         int sizeBlocks,
         int halfSize,
         PlanetArchetype archetype,
@@ -34,7 +35,7 @@ public record PlanetConfig(
         List<Block> primaryOres
 ) {
     public static final int MIN_SIZE = 1_000;
-    public static final int MAX_SIZE = 64_000;
+    public static final int MAX_SIZE = 256_000;
 
     private static final String[] PREFIXES = {
             "Kepler", "Vaelor", "Pyros", "Cryon", "Aether", "Nyx", "Solara", "Kaelen",
@@ -115,15 +116,44 @@ public record PlanetConfig(
         long planetSeed = PlanetNoise.mix64(worldSeed ^ PlanetNoise.mix64(planetId + 0x9e3779b97f4a7c15L));
         Random rng = new Random(planetSeed);
 
-        double t = rng.nextDouble();
-        int sizeBlocks = (int) Math.round(MIN_SIZE * Math.pow((double) MAX_SIZE / MIN_SIZE, t));
-        sizeBlocks = Math.max(MIN_SIZE, Math.min(MAX_SIZE, ((sizeBlocks + 50) / 100) * 100));
+        int distanceLy = Math.max(100, (int) Math.round(Math.hypot(gx, gz) * 120.0));
+
+        // Guaranteed starter planet (or very close sectors < 500 LY) is always Tier 1
+        int tier;
+        if (planetId == guaranteedStarterSector(worldSeed) || distanceLy < 500) {
+            tier = 1;
+        } else {
+            int tierRoll = rng.nextInt(100);
+            if (tierRoll < 35) {
+                tier = 1;
+            } else if (tierRoll < 65) {
+                tier = 2;
+            } else if (tierRoll < 87) {
+                tier = 3;
+            } else {
+                tier = 4;
+            }
+        }
+
+        int sizeBlocks = switch (tier) {
+            case 1 -> {
+                int s = 1_000 + rng.nextInt(15) * 1_000; // 1,000 .. 15,000 (< 16k)
+                yield s;
+            }
+            case 2 -> 64_000;
+            case 3 -> 128_000;
+            default -> 256_000;
+        };
         int halfSize = sizeBlocks / 2;
 
-        PlanetArchetype[] archetypes = PlanetArchetype.values();
-        PlanetArchetype archetype = archetypes[rng.nextInt(archetypes.length)];
+        PlanetArchetype archetype = PlanetArchetype.rollForTier(rng, tier);
 
-        float gravity = 0.35f + rng.nextFloat() * 1.10f;
+        float gravity = switch (tier) {
+            case 1 -> 0.30f + rng.nextFloat() * 0.25f;
+            case 2 -> 0.90f + rng.nextFloat() * 0.20f;
+            case 3 -> 1.50f + rng.nextFloat() * 0.50f;
+            default -> 2.50f + rng.nextFloat() * 1.00f;
+        };
         gravity = Math.round(gravity * 100f) / 100f;
 
         int tempOffset = rng.nextInt(31) - 15;
@@ -133,7 +163,12 @@ public record PlanetConfig(
         int amplitude = 14 + rng.nextInt(28);
         double frequency = 0.008 + rng.nextDouble() * 0.016;
         int seaLevel = baseHeight - 6 + rng.nextInt(10);
-        float oreMultiplier = 1.5f + rng.nextFloat() * 2.5f;
+        float oreMultiplier = switch (tier) {
+            case 1 -> 1.2f + rng.nextFloat() * 0.8f;
+            case 2 -> 2.0f + rng.nextFloat() * 1.0f;
+            case 3 -> 2.8f + rng.nextFloat() * 1.2f;
+            default -> 4.0f + rng.nextFloat() * 2.0f;
+        };
         oreMultiplier = Math.round(oreMultiplier * 10f) / 10f;
 
         Block surfaceBlock = PlanetResourceTables.rollSurfaceBlock(rng, archetype);
@@ -141,7 +176,6 @@ public record PlanetConfig(
         Block deepBlock = PlanetResourceTables.rollDeepBlock(rng, archetype);
         List<Block> primaryOres = PlanetResourceTables.rollResourceTable(rng);
 
-        int distanceLy = Math.max(100, (int) Math.round(Math.hypot(gx, gz) * 120.0));
         String name = PREFIXES[rng.nextInt(PREFIXES.length)] + "-" + (10 + rng.nextInt(990)) + " " + SUFFIXES[rng.nextInt(SUFFIXES.length)];
 
         return new PlanetConfig(
@@ -151,6 +185,7 @@ public record PlanetConfig(
                 gx,
                 gz,
                 distanceLy,
+                tier,
                 sizeBlocks,
                 halfSize,
                 archetype,
@@ -177,6 +212,18 @@ public record PlanetConfig(
 
     public boolean isExtremeTemp() {
         return temperatureC > 50 || temperatureC < -15;
+    }
+
+    public boolean isHot() {
+        return temperatureC > 50;
+    }
+
+    public boolean isCold() {
+        return temperatureC < -15;
+    }
+
+    public boolean isIrradiated() {
+        return archetype.irradiated();
     }
 
     public ResourceLocation dimensionLocation() {

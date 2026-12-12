@@ -90,9 +90,11 @@ public final class PlanetCommands {
 
     private static void sendPlanetInfo(CommandSourceStack src, PlanetConfig cfg) {
         src.sendSuccess(() -> Component.literal(String.format(
-                "%s (%d,%d) | %s | %,dx%,d | %.2fg | %d°C | %s",
-                cfg.name(), cfg.gx(), cfg.gz(), cfg.archetype().displayName(),
-                cfg.sizeBlocks(), cfg.sizeBlocks(), cfg.gravity(), cfg.temperatureC(), cfg.archetype().gasComposition()
+                "%s (%d,%d) | T%d %s | %,dx%,d | %.2fg | %d°C | %s%s",
+                cfg.name(), cfg.gx(), cfg.gz(), cfg.tier(), cfg.archetype().displayName(),
+                cfg.sizeBlocks(), cfg.sizeBlocks(), cfg.gravity(), cfg.temperatureC(),
+                cfg.archetype().gasComposition(),
+                cfg.isIrradiated() ? " | IRRADIATED" : ""
         )).withStyle(ChatFormatting.AQUA), false);
     }
 }

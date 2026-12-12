@@ -128,10 +128,11 @@ public class UniversalWarpScreen extends AbstractContainerScreen<UniversalWarpMe
                 ModGuiUtils.drawInsetBox(g, lx + 2, ry, rowW, ROW_H - 2, bg, border);
 
                 g.drawString(this.font, cfg.name(), lx + 7, ry + 3, 0x38BDF8, false);
-                String arch = cfg.archetype().displayName();
+                String arch = "T" + cfg.tier() + " " + cfg.archetype().displayName();
                 g.drawString(this.font, arch, lx + rowW - 3 - this.font.width(arch), ry + 3, 0xCBD5E1, false);
 
-                String meta = String.format("%,d LY  |  %,dx%,d  |  %dC", cfg.distanceLy(), cfg.sizeBlocks(), cfg.sizeBlocks(), cfg.temperatureC());
+                String radTag = cfg.isIrradiated() ? " | RAD" : "";
+                String meta = String.format("%,d LY  |  %,dx%,d  |  %dC%s", cfg.distanceLy(), cfg.sizeBlocks(), cfg.sizeBlocks(), cfg.temperatureC(), radTag);
                 g.drawString(this.font, meta, lx + 7, ry + 13, 0x94A3B8, false);
 
                 int cost = cfg.warpEnergyCost();

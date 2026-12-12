@@ -149,6 +149,9 @@ public class PlanetCraftMod {
 
     public static final DeferredItem<SuitUpgradeItem> OXYGEN_UPGRADE = ITEMS.register("oxygen_upgrade", () -> new SuitUpgradeItem(SpaceSuitItem.TAG_OXYGEN, "Oxygen Module", new Item.Properties()));
     public static final DeferredItem<SuitUpgradeItem> THERMAL_UPGRADE = ITEMS.register("thermal_upgrade", () -> new SuitUpgradeItem(SpaceSuitItem.TAG_THERMAL, "Thermal Regulator", new Item.Properties()));
+    public static final DeferredItem<SuitUpgradeItem> GRAVITY_UPGRADE_T1 = ITEMS.register("gravity_upgrade_t1", () -> new SuitUpgradeItem(SpaceSuitItem.TAG_GRAVITY_T1, "Gravitational Stabilizer (T1)", new Item.Properties()));
+    public static final DeferredItem<SuitUpgradeItem> GRAVITY_UPGRADE_T2 = ITEMS.register("gravity_upgrade_t2", () -> new SuitUpgradeItem(SpaceSuitItem.TAG_GRAVITY_T2, "Gravitational Stabilizer (T2)", new Item.Properties()));
+    public static final DeferredItem<SuitUpgradeItem> RADIATION_UPGRADE = ITEMS.register("radiation_upgrade", () -> new SuitUpgradeItem(SpaceSuitItem.TAG_RADIATION, "Radiation Shielding Module", new Item.Properties()));
 
     public static final DeferredItem<Item> BLACK_HOLE = ITEMS.register("black_hole",
             () -> new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
@@ -176,6 +179,9 @@ public class PlanetCraftMod {
                         output.accept(SPACE_BOOTS.get());
                         output.accept(OXYGEN_UPGRADE.get());
                         output.accept(THERMAL_UPGRADE.get());
+                        output.accept(GRAVITY_UPGRADE_T1.get());
+                        output.accept(GRAVITY_UPGRADE_T2.get());
+                        output.accept(RADIATION_UPGRADE.get());
                         output.accept(BLACK_HOLE.get());
                     })
                     .build());
