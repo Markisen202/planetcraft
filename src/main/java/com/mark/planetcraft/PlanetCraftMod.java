@@ -84,11 +84,11 @@ public class PlanetCraftMod {
 
     // Blocks
     public static final DeferredBlock<LaunchPadBlock> LAUNCH_PAD = BLOCKS.register("launch_pad",
-            () -> new LaunchPadBlock(BlockBehaviour.Properties.of().strength(4.0f, 12.0f).sound(SoundType.METAL).requiresCorrectToolForDrops()));
+            () -> new LaunchPadBlock(BlockBehaviour.Properties.of().strength(4.0f, 12.0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredBlock<WarpPadBlock> WARP_PAD = BLOCKS.register("warp_pad",
-            () -> new WarpPadBlock(BlockBehaviour.Properties.of().strength(4.0f, 12.0f).sound(SoundType.METAL).requiresCorrectToolForDrops()));
+            () -> new WarpPadBlock(BlockBehaviour.Properties.of().strength(4.0f, 12.0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()));
     public static final DeferredBlock<UniversalWarpPadBlock> UNIVERSAL_WARP_PAD = BLOCKS.register("universal_warp_pad",
-            () -> new UniversalWarpPadBlock(BlockBehaviour.Properties.of().strength(6.0f, 24.0f).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops()));
+            () -> new UniversalWarpPadBlock(BlockBehaviour.Properties.of().strength(6.0f, 24.0f).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops().noOcclusion()));
 
     // Block Items
     public static final DeferredItem<BlockItem> LAUNCH_PAD_ITEM = ITEMS.registerSimpleBlockItem(LAUNCH_PAD);
