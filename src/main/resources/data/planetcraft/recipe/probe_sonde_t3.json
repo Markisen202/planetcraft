@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "RBR",
+    " B "
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:netherite_pickaxe"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "B": {
+      "item": "planetcraft:probe_sonde_t2"
+    }
+  },
+  "result": {
+    "id": "planetcraft:probe_sonde_t3",
+    "count": 1
+  }
+}

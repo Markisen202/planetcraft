@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "VUV",
+    "EWE",
+    "VUV"
+  ],
+  "key": {
+    "V": {
+      "item": "allthemodium:vibranium_ingot"
+    },
+    "U": {
+      "item": "allthemodium:unobtainium_ingot"
+    },
+    "E": {
+      "item": "mekanism:ultimate_energy_cube"
+    },
+    "W": {
+      "item": "planetcraft:warp_pad"
+    }
+  },
+  "result": {
+    "id": "planetcraft:universal_warp_pad",
+    "count": 1
+  }
+}

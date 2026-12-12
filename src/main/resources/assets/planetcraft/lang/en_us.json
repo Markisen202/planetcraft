@@ -1,0 +1,21 @@
+{
+  "itemGroup.planetcraft": "PlanetCraft",
+  "block.planetcraft.launch_pad": "Launch Pad",
+  "block.planetcraft.warp_pad": "Warp Pad",
+  "block.planetcraft.universal_warp_pad": "Universal Warp Pad",
+  "item.planetcraft.scanner_satellite_t1": "Scanner Satellite (Basic)",
+  "item.planetcraft.scanner_satellite_t2": "Scanner Satellite (Advanced)",
+  "item.planetcraft.scanner_satellite_t3": "Scanner Satellite (Elite)",
+  "item.planetcraft.scanner_satellite_t4": "Scanner Satellite (Ultimate)",
+  "item.planetcraft.probe_sonde_t1": "Probe Sonde (Basic)",
+  "item.planetcraft.probe_sonde_t2": "Probe Sonde (Advanced)",
+  "item.planetcraft.probe_sonde_t3": "Probe Sonde (Elite)",
+  "item.planetcraft.probe_sonde_t4": "Probe Sonde (Ultimate)",
+  "item.planetcraft.planet_data_card": "Planet Data Card",
+  "item.planetcraft.space_helmet": "Space Suit Helmet",
+  "item.planetcraft.space_chestplate": "Space Suit Chestplate",
+  "item.planetcraft.space_leggings": "Space Suit Leggings",
+  "item.planetcraft.space_boots": "Space Suit Boots",
+  "item.planetcraft.oxygen_upgrade": "Space Suit Oxygen Module",
+  "item.planetcraft.thermal_upgrade": "Space Suit Thermal Regulator"
+}

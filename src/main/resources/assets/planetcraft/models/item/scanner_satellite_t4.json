@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "planetcraft:item/scanner_satellite_t4"
+  }
+}

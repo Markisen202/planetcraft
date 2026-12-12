@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "planetcraft:block/universal_warp_pad"
+    }
+  }
+}

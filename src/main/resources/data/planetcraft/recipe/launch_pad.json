@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ISI",
+    "RER",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "E": {
+      "item": "mekanism:basic_energy_cube"
+    }
+  },
+  "result": {
+    "id": "planetcraft:launch_pad",
+    "count": 1
+  }
+}
