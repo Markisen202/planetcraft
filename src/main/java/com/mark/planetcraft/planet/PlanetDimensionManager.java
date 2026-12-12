@@ -90,7 +90,8 @@ public final class PlanetDimensionManager {
                 .orElseGet(() -> registries.registryOrThrow(Registries.DIMENSION_TYPE).getHolderOrThrow(net.minecraft.world.level.dimension.BuiltinDimensionTypes.OVERWORLD));
 
         Holder<Biome> biome = registries.registryOrThrow(Registries.BIOME)
-                .getHolderOrThrow(Biomes.PLAINS);
+                .getHolder(config.archetype().biomeKey())
+                .orElseGet(() -> registries.registryOrThrow(Registries.BIOME).getHolderOrThrow(Biomes.PLAINS));
 
         PlanetChunkGenerator generator = new PlanetChunkGenerator(new FixedBiomeSource(biome), worldSeed, planetId);
         LevelStem stem = new LevelStem(dimType, generator);

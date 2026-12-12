@@ -117,5 +117,6 @@ public class SatelliteItem extends Item {
         tooltip.add(Component.literal(String.format("Available Range: %,d / %,d LY", range, maxRangeLy))
                 .withStyle(ChatFormatting.GREEN));
         tooltip.add(Component.literal("Reveals gas composition & surface material").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal("Single-use: consumed upon launch").withStyle(ChatFormatting.YELLOW));
     }
 }

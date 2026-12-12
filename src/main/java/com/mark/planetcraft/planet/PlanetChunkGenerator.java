@@ -4,12 +4,15 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.NaturalSpawner;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.Block;
@@ -19,7 +22,9 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.blending.Blender;
 
 import java.util.List;
@@ -85,7 +90,14 @@ public class PlanetChunkGenerator extends ChunkGenerator {
 
     @Override
     public void spawnOriginalMobs(WorldGenRegion level) {
-        // No Overworld passive mob spawning on alien worlds by default.
+        ChunkPos chunkPos = level.getCenter();
+        if (!isInsidePlanet(chunkPos.getMinBlockX(), chunkPos.getMinBlockZ())) {
+            return;
+        }
+        Holder<Biome> biome = level.getBiome(chunkPos.getWorldPosition().atY(level.getMaxBuildHeight() - 1));
+        WorldgenRandom worldgenRandom = new WorldgenRandom(new LegacyRandomSource(level.getSeed()));
+        worldgenRandom.setDecorationSeed(level.getSeed(), chunkPos.getMinBlockX(), chunkPos.getMinBlockZ());
+        NaturalSpawner.spawnMobsForChunkGeneration(level, biome, chunkPos, worldgenRandom);
     }
 
     @Override
@@ -102,9 +114,9 @@ public class PlanetChunkGenerator extends ChunkGenerator {
 
         PlanetArchetype arch = config.archetype();
         BlockState bedrock = Blocks.BEDROCK.defaultBlockState();
-        BlockState deep = arch.deepBlock().defaultBlockState();
-        BlockState subsurface = arch.subsurfaceBlock().defaultBlockState();
-        BlockState surface = arch.surfaceBlock().defaultBlockState();
+        BlockState deep = config.deepBlock().defaultBlockState();
+        BlockState subsurface = config.subsurfaceBlock().defaultBlockState();
+        BlockState surface = config.surfaceBlock().defaultBlockState();
         BlockState fluid = arch.fluidBlock().defaultBlockState();
         boolean hasFluid = arch.hasFluid();
         int seaLevel = config.seaLevel();
@@ -172,8 +184,8 @@ public class PlanetChunkGenerator extends ChunkGenerator {
 
         long chunkSeed = PlanetNoise.mix64(config.planetSeed() ^ (cp.x * 341873128712L) ^ (cp.z * 132897987541L));
         Random rng = new Random(chunkSeed);
-        List<Block> ores = config.archetype().primaryOres();
-        int veins = Math.round(14 * config.oreMultiplier());
+        List<Block> ores = config.primaryOres();
+        int veins = Math.round(65 * config.oreMultiplier());
 
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int i = 0; i < veins; i++) {
@@ -187,19 +199,21 @@ public class PlanetChunkGenerator extends ChunkGenerator {
 
             Block ore = ores.get(rng.nextInt(ores.size()));
             BlockState oreState = ore.defaultBlockState();
-            int veinSize = 4 + rng.nextInt(6);
+            int veinSize = 10 + rng.nextInt(13);
+            int ox = wx;
+            int oy = y;
+            int oz = wz;
             for (int v = 0; v < veinSize; v++) {
-                int ox = wx + rng.nextInt(3) - 1;
-                int oy = y + rng.nextInt(3) - 1;
-                int oz = wz + rng.nextInt(3) - 1;
-                if (!isInsidePlanet(ox, oz) || oy <= level.getMinBuildHeight()) {
-                    continue;
+                if (isInsidePlanet(ox, oz) && oy > level.getMinBuildHeight()) {
+                    pos.set(ox, oy, oz);
+                    BlockState existing = level.getBlockState(pos);
+                    if (!existing.isAir() && existing.getBlock() != Blocks.BEDROCK && existing.getFluidState().isEmpty()) {
+                        level.setBlock(pos, oreState, 2);
+                    }
                 }
-                pos.set(ox, oy, oz);
-                BlockState existing = level.getBlockState(pos);
-                if (!existing.isAir() && existing.getBlock() != Blocks.BEDROCK && existing.getFluidState().isEmpty()) {
-                    level.setBlock(pos, oreState, 2);
-                }
+                ox += rng.nextInt(3) - 1;
+                oy += rng.nextInt(3) - 1;
+                oz += rng.nextInt(3) - 1;
             }
         }
     }
@@ -243,11 +257,11 @@ public class PlanetChunkGenerator extends ChunkGenerator {
                 if (y == minY) {
                     states[idx] = Blocks.BEDROCK.defaultBlockState();
                 } else if (y == topY) {
-                    states[idx] = arch.surfaceBlock().defaultBlockState();
+                    states[idx] = config.surfaceBlock().defaultBlockState();
                 } else if (y >= topY - 4) {
-                    states[idx] = arch.subsurfaceBlock().defaultBlockState();
+                    states[idx] = config.subsurfaceBlock().defaultBlockState();
                 } else {
-                    states[idx] = arch.deepBlock().defaultBlockState();
+                    states[idx] = config.deepBlock().defaultBlockState();
                 }
             }
         }

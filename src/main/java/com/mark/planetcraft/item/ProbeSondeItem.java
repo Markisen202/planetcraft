@@ -34,5 +34,6 @@ public class ProbeSondeItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.literal("Tier " + tier + " Probe Sonde").withStyle(ChatFormatting.GOLD));
         tooltip.add(Component.literal("Scan Depth: " + scanDepth + " blocks below surface").withStyle(ChatFormatting.GREEN));
+        tooltip.add(Component.literal("Single-use: consumed upon launch").withStyle(ChatFormatting.YELLOW));
     }
 }

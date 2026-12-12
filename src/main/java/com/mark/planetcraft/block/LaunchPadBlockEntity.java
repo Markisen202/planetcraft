@@ -126,43 +126,93 @@ public class LaunchPadBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     public void performScan(ServerPlayer player, int gx, int gz) {
-        if (gx == 0 && gz == 0) {
-            player.sendSystemMessage(Component.literal("Sector (0, 0) is the Overworld.").withStyle(ChatFormatting.YELLOW));
-            return;
-        }
         ItemStack satStack = inventory.getStackInSlot(SLOT_SATELLITE);
         if (!(satStack.getItem() instanceof SatelliteItem sat)) {
             player.sendSystemMessage(Component.literal("Insert a Scanner Satellite first!").withStyle(ChatFormatting.RED));
             return;
         }
-        long worldSeed = player.server.getWorldData().worldGenOptions().seed();
-        PlanetConfig config = PlanetConfig.fromSector(worldSeed, gx, gz);
-
         int availRange = sat.getAvailableRangeLy(satStack);
-        if (config.distanceLy() > availRange) {
-            player.sendSystemMessage(Component.literal(String.format(
-                    "Out of range! Planet is %,d LY away (satellite charge range: %,d LY).",
-                    config.distanceLy(), availRange)).withStyle(ChatFormatting.RED));
+        if (availRange < 120) {
+            player.sendSystemMessage(Component.literal("Satellite needs more FE charge to scan!").withStyle(ChatFormatting.RED));
             return;
         }
 
-        int scanCost = config.distanceLy() * 200;
-        IEnergyStorage satEnergy = sat.createEnergyStorage(satStack);
-        if (satEnergy.getEnergyStored() < scanCost) {
-            player.sendSystemMessage(Component.literal(String.format(
-                    "Not enough satellite charge! Need %,d FE.", scanCost)).withStyle(ChatFormatting.RED));
-            return;
+        long worldSeed = player.server.getWorldData().worldGenOptions().seed();
+        int maxSector = (int) Math.ceil(availRange / 120.0);
+        java.util.List<PlanetConfig> candidates = new java.util.ArrayList<>();
+        for (int sx = -maxSector; sx <= maxSector; sx++) {
+            for (int sz = -maxSector; sz <= maxSector; sz++) {
+                if (!PlanetConfig.hasPlanetAt(worldSeed, sx, sz)) continue;
+                PlanetConfig cfg = PlanetConfig.fromSector(worldSeed, sx, sz);
+                if (cfg.distanceLy() <= availRange) {
+                    candidates.add(cfg);
+                }
+            }
         }
-        satEnergy.extractEnergy(scanCost, false);
+        candidates.sort(java.util.Comparator.comparingInt(PlanetConfig::distanceLy));
 
         int probeDepth = getProbeDepth();
         PlanetSavedData saved = PlanetSavedData.get(player.server.overworld());
-        saved.recordScan(config.planetId(), probeDepth);
+        IEnergyStorage satEnergy = sat.createEnergyStorage(satStack);
+
+        int newlyDiscovered = 0;
+        int newlyProbed = 0;
+        boolean outOfEnergy = false;
+
+        for (PlanetConfig cfg : candidates) {
+            Integer existingDepth = saved.getScannedPlanets().get(cfg.planetId());
+            if (existingDepth != null && existingDepth >= probeDepth) {
+                continue;
+            }
+            int cost = Math.max(500, cfg.distanceLy() * 50);
+            if (satEnergy.getEnergyStored() < cost) {
+                outOfEnergy = true;
+                break;
+            }
+            satEnergy.extractEnergy(cost, false);
+            saved.recordScan(cfg.planetId(), probeDepth);
+            if (existingDepth == null) {
+                newlyDiscovered++;
+            } else {
+                newlyProbed++;
+            }
+        }
+
+        if (newlyDiscovered == 0 && newlyProbed == 0) {
+            if (outOfEnergy) {
+                player.sendSystemMessage(Component.literal("Not enough satellite FE to scan further planets in range.").withStyle(ChatFormatting.RED));
+            } else {
+                player.sendSystemMessage(Component.literal(String.format(
+                        "All planets within %,d LY are already scanned at this probe depth.", availRange))
+                        .withStyle(ChatFormatting.YELLOW));
+            }
+            return;
+        }
+
+        // Consume the single-use satellite (and probe sonde if used) on a successful launch
+        satStack.shrink(1);
+        if (satStack.isEmpty()) {
+            inventory.setStackInSlot(SLOT_SATELLITE, ItemStack.EMPTY);
+        }
+        if (probeDepth > 0) {
+            ItemStack probeStack = inventory.getStackInSlot(SLOT_PROBE);
+            if (!probeStack.isEmpty()) {
+                probeStack.shrink(1);
+                if (probeStack.isEmpty()) {
+                    inventory.setStackInSlot(SLOT_PROBE, ItemStack.EMPTY);
+                }
+            }
+        }
 
         PacketDistributor.sendToAllPlayers(SyncScannedPlanetsPayload.fromMap(worldSeed, saved.getScannedPlanets()));
-        player.sendSystemMessage(Component.literal("Satellite scan complete: " + config.name()
-                + (probeDepth > 0 ? " (Probed " + probeDepth + "m deep)" : " (Surface & Gas only)"))
-                .withStyle(ChatFormatting.AQUA));
+        String msg = String.format("Satellite launched (%,d LY): %d new planet(s) discovered", availRange, newlyDiscovered);
+        if (newlyProbed > 0) {
+            msg += String.format(", %d updated (%dm probe)", newlyProbed, probeDepth);
+        }
+        if (outOfEnergy) {
+            msg += " (stopped early: low FE)";
+        }
+        player.sendSystemMessage(Component.literal(msg + ".").withStyle(ChatFormatting.AQUA));
         setChanged();
     }
 

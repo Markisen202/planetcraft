@@ -37,13 +37,13 @@ public class LaunchPadMenu extends AbstractContainerMenu {
         this.data = data;
 
         // 3 machine slots along the left column
-        addSlot(new SlotItemHandler(handler, LaunchPadBlockEntity.SLOT_SATELLITE, 8, 22));
-        addSlot(new SlotItemHandler(handler, LaunchPadBlockEntity.SLOT_PROBE, 8, 44));
-        addSlot(new SlotItemHandler(handler, LaunchPadBlockEntity.SLOT_CARD, 8, 66));
+        addSlot(new SlotItemHandler(handler, LaunchPadBlockEntity.SLOT_SATELLITE, 25, 32));
+        addSlot(new SlotItemHandler(handler, LaunchPadBlockEntity.SLOT_PROBE, 25, 66));
+        addSlot(new SlotItemHandler(handler, LaunchPadBlockEntity.SLOT_CARD, 25, 100));
 
-        // Player inventory (shifted right/down to leave room for the Star Map)
-        int invX = 60;
-        int invY = 148;
+        // Player inventory (centered in 340px wide screen)
+        int invX = 89;
+        int invY = 166;
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 addSlot(new Slot(playerInv, col + row * 9 + 9, invX + col * 18, invY + row * 18));
