@@ -188,3 +188,16 @@ idea {
         downloadJavadoc = true
     }
 }
+
+def prismModsDir = file("${System.getProperty('user.home')}/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher/instances/PlanetCraft ATM10/minecraft/mods")
+
+tasks.register('deployToPrism', Copy) {
+    onlyIf { prismModsDir.exists() }
+    dependsOn tasks.named('jar')
+    from tasks.named('jar').flatMap { it.archiveFile }
+    into prismModsDir
+}
+
+tasks.named('build').configure {
+    finalizedBy 'deployToPrism'
+}
