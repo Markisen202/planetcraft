@@ -35,6 +35,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -149,6 +150,9 @@ public class PlanetCraftMod {
     public static final DeferredItem<SuitUpgradeItem> OXYGEN_UPGRADE = ITEMS.register("oxygen_upgrade", () -> new SuitUpgradeItem(SpaceSuitItem.TAG_OXYGEN, "Oxygen Module", new Item.Properties()));
     public static final DeferredItem<SuitUpgradeItem> THERMAL_UPGRADE = ITEMS.register("thermal_upgrade", () -> new SuitUpgradeItem(SpaceSuitItem.TAG_THERMAL, "Thermal Regulator", new Item.Properties()));
 
+    public static final DeferredItem<Item> BLACK_HOLE = ITEMS.register("black_hole",
+            () -> new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> PLANET_TAB =
             CREATIVE_TABS.register("planetcraft_tab", () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.planetcraft"))
@@ -172,6 +176,7 @@ public class PlanetCraftMod {
                         output.accept(SPACE_BOOTS.get());
                         output.accept(OXYGEN_UPGRADE.get());
                         output.accept(THERMAL_UPGRADE.get());
+                        output.accept(BLACK_HOLE.get());
                     })
                     .build());
 
