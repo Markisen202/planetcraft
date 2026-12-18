@@ -52,7 +52,7 @@ It holds the open ideas and tasks. **Read it** before making changes or choosing
 ```bash
 ./gradlew build
 ```
-- Compiles `build/libs/planetcraft-0.1.2.jar` and runs `:deployToPack`, copying it into the CurseForge instance's `mods/`.
+- Compiles `build/libs/planetcraft-0.2.0.jar` and runs `:deployToPack`, copying it into the CurseForge instance's `mods/`.
 - AE2 and Mekanism compile jars are read from that same `mods/` folder (see `build.gradle`).
 - Do not run `./gradlew build` while the game is running: it replaces the loaded JAR.
 
