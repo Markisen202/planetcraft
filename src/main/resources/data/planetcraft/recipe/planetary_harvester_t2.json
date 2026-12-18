@@ -1,0 +1,31 @@
+{
+  "type": "extendedcrafting:shaped_table",
+  "pattern": [
+    "HHHHH",
+    "HSISH",
+    "HITIH",
+    "HSISH",
+    "LLLLL"
+  ],
+  "key": {
+    "H": {
+      "item": "mekanism:hdpe_sheet"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    },
+    "I": {
+      "item": "mekanism:advanced_induction_cell"
+    },
+    "T": {
+      "item": "planetcraft:planetary_harvester_t1"
+    },
+    "L": {
+      "item": "mekanism:laser"
+    }
+  },
+  "result": {
+    "id": "planetcraft:planetary_harvester_t2",
+    "count": 1
+  }
+}

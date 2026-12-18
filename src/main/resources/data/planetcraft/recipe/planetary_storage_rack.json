@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IEI",
+    "FPF",
+    "IEI"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/steel"
+    },
+    "E": {
+      "item": "ae2:engineering_processor"
+    },
+    "F": {
+      "item": "ae2:fluix_glass_cable"
+    },
+    "P": {
+      "item": "ae2:spatial_io_port"
+    }
+  },
+  "result": {
+    "id": "planetcraft:planetary_storage_rack",
+    "count": 1
+  }
+}

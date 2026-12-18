@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "planetcraft:block/planetary_harvester_t3"
+    }
+  }
+}

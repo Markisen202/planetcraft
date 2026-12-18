@@ -1,0 +1,38 @@
+{
+  "type": "extendedcrafting:shaped_table",
+  "pattern": [
+    "PPUUUUUPP",
+    "PUEEEEEUP",
+    "UEAAAAAEU",
+    "UEABHBAEU",
+    "UEAHBHAEU",
+    "UEABHBAEU",
+    "UEAAAAAEU",
+    "PUEEEEEUP",
+    "PPUUUUUPP"
+  ],
+  "key": {
+    "P": {
+      "item": "allthemodium:unobtainium_plate"
+    },
+    "U": {
+      "item": "allthemodium:unobtainium_block"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "A": {
+      "item": "mekanism:pellet_antimatter"
+    },
+    "B": {
+      "item": "planetcraft:black_hole"
+    },
+    "H": {
+      "item": "planetcraft:planetary_harvester_t3"
+    }
+  },
+  "result": {
+    "id": "planetcraft:planetary_harvester_t4",
+    "count": 1
+  }
+}

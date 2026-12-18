@@ -1,0 +1,14 @@
+{
+  "values": [
+    "planetcraft:launch_pad",
+    "planetcraft:warp_pad",
+    "planetcraft:universal_warp_pad",
+    "planetcraft:planetary_harvester_t1",
+    "planetcraft:planetary_harvester_t2",
+    "planetcraft:planetary_harvester_t3",
+    "planetcraft:planetary_harvester_t4",
+    "planetcraft:harvester_launcher",
+    "planetcraft:launch_interface",
+    "planetcraft:planetary_storage_rack"
+  ]
+}

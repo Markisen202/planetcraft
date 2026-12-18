@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "APA",
+    "SGS",
+    "IUI"
+  ],
+  "key": {
+    "A": {
+      "item": "mekanism:alloy_atomic"
+    },
+    "P": {
+      "item": "mekanism:pellet_polonium"
+    },
+    "S": {
+      "item": "powah:crystal_spirited"
+    },
+    "G": {
+      "item": "planetcraft:gravity_upgrade_t1"
+    },
+    "I": {
+      "item": "alltheores:iridium_ingot"
+    },
+    "U": {
+      "item": "allthemodium:allthemodium_ingot"
+    }
+  },
+  "result": {
+    "id": "planetcraft:gravity_upgrade_t2",
+    "count": 1
+  }
+}

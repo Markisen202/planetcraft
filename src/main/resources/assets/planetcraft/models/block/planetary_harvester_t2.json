@@ -1,0 +1,8 @@
+{
+  "parent": "planetcraft:block/planetary_harvester_t1",
+  "textures": {
+    "body": "planetcraft:block/planetary_harvester_t2",
+    "laser": "planetcraft:block/planetary_harvester_t2_laser",
+    "particle": "planetcraft:block/planetary_harvester_t2"
+  }
+}

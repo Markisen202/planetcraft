@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "docked=false": {
+      "model": "planetcraft:block/harvester_launcher"
+    },
+    "docked=true,model=t1": {
+      "model": "planetcraft:block/harvester_launcher_docked"
+    },
+    "docked=true,model=t2": {
+      "model": "planetcraft:block/harvester_launcher_docked_t2"
+    },
+    "docked=true,model=t3": {
+      "model": "planetcraft:block/harvester_launcher_docked_t3"
+    },
+    "docked=true,model=t4": {
+      "model": "planetcraft:block/harvester_launcher_docked_t4"
+    }
+  }
+}

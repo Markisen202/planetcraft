@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "planetcraft:block/launch_interface"
+    }
+  }
+}

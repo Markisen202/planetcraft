@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "RCR",
+    " S "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "mekanism:ultimate_energy_cube"
+    },
+    "S": {
+      "item": "planetcraft:scanner_satellite_t3"
+    }
+  },
+  "result": {
+    "id": "planetcraft:scanner_satellite_t4",
+    "count": 1
+  }
+}

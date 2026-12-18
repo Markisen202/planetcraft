@@ -1,0 +1,97 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "top": "planetcraft:block/launch_pad_top",
+    "side": "planetcraft:block/launch_pad_side",
+    "bottom": "planetcraft:block/pad_bottom",
+    "core": "planetcraft:block/launch_pad_core",
+    "particle": "planetcraft:block/launch_pad_side"
+  },
+  "elements": [
+    {
+      "name": "base_chassis",
+      "from": [0, 0, 0],
+      "to": [16, 12, 16],
+      "faces": {
+        "north": {"uv": [0, 4, 16, 16], "texture": "#side", "cullface": "north"},
+        "east": {"uv": [0, 4, 16, 16], "texture": "#side", "cullface": "east"},
+        "south": {"uv": [0, 4, 16, 16], "texture": "#side", "cullface": "south"},
+        "west": {"uv": [0, 4, 16, 16], "texture": "#side", "cullface": "west"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#top"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#bottom", "cullface": "down"}
+      }
+    },
+    {
+      "name": "pad_deck",
+      "from": [1, 12, 1],
+      "to": [15, 15, 15],
+      "faces": {
+        "north": {"uv": [1, 1, 15, 4], "texture": "#side"},
+        "east": {"uv": [1, 1, 15, 4], "texture": "#side"},
+        "south": {"uv": [1, 1, 15, 4], "texture": "#side"},
+        "west": {"uv": [1, 1, 15, 4], "texture": "#side"},
+        "up": {"uv": [1, 1, 15, 15], "texture": "#top"}
+      }
+    },
+    {
+      "name": "emitter_plate",
+      "from": [3, 15, 3],
+      "to": [13, 16, 13],
+      "faces": {
+        "north": {"uv": [3, 0, 13, 1], "texture": "#core"},
+        "east": {"uv": [3, 0, 13, 1], "texture": "#core"},
+        "south": {"uv": [3, 0, 13, 1], "texture": "#core"},
+        "west": {"uv": [3, 0, 13, 1], "texture": "#core"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#core", "cullface": "up"}
+      }
+    },
+    {
+      "name": "pylon_nw",
+      "from": [0, 12, 0],
+      "to": [3, 16, 3],
+      "faces": {
+        "north": {"uv": [0, 0, 3, 4], "texture": "#side", "cullface": "north"},
+        "east": {"uv": [0, 0, 3, 4], "texture": "#side"},
+        "south": {"uv": [0, 0, 3, 4], "texture": "#side"},
+        "west": {"uv": [0, 0, 3, 4], "texture": "#side", "cullface": "west"},
+        "up": {"uv": [0, 0, 3, 3], "texture": "#top", "cullface": "up"}
+      }
+    },
+    {
+      "name": "pylon_ne",
+      "from": [13, 12, 0],
+      "to": [16, 16, 3],
+      "faces": {
+        "north": {"uv": [13, 0, 16, 4], "texture": "#side", "cullface": "north"},
+        "east": {"uv": [13, 0, 16, 4], "texture": "#side", "cullface": "east"},
+        "south": {"uv": [13, 0, 16, 4], "texture": "#side"},
+        "west": {"uv": [13, 0, 16, 4], "texture": "#side"},
+        "up": {"uv": [13, 0, 16, 3], "texture": "#top", "cullface": "up"}
+      }
+    },
+    {
+      "name": "pylon_sw",
+      "from": [0, 12, 13],
+      "to": [3, 16, 16],
+      "faces": {
+        "north": {"uv": [0, 0, 3, 4], "texture": "#side"},
+        "east": {"uv": [0, 0, 3, 4], "texture": "#side"},
+        "south": {"uv": [0, 0, 3, 4], "texture": "#side", "cullface": "south"},
+        "west": {"uv": [0, 0, 3, 4], "texture": "#side", "cullface": "west"},
+        "up": {"uv": [0, 13, 3, 16], "texture": "#top", "cullface": "up"}
+      }
+    },
+    {
+      "name": "pylon_se",
+      "from": [13, 12, 13],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": {"uv": [13, 0, 16, 4], "texture": "#side"},
+        "east": {"uv": [13, 0, 16, 4], "texture": "#side", "cullface": "east"},
+        "south": {"uv": [13, 0, 16, 4], "texture": "#side", "cullface": "south"},
+        "west": {"uv": [13, 0, 16, 4], "texture": "#side"},
+        "up": {"uv": [13, 13, 16, 16], "texture": "#top", "cullface": "up"}
+      }
+    }
+  ]
+}

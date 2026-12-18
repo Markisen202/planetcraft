@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SCS",
+    "DMD",
+    "SLS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "C": {
+      "item": "mekanism:advanced_control_circuit"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "M": {
+      "item": "mekanism:steel_casing"
+    },
+    "L": {
+      "item": "mekanism:laser"
+    }
+  },
+  "result": {
+    "id": "planetcraft:planetary_harvester_t1",
+    "count": 1
+  }
+}

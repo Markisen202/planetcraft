@@ -1,0 +1,152 @@
+{
+  "type": "extendedcrafting:shaped_table",
+  "pattern": [
+    "A   V   A",
+    " 1 2 3 4 ",
+    "  5 A 6  ",
+    " 7 EHE 8 ",
+    "VN SUS NV",
+    " 9 EHE 0 ",
+    "  b N c  ",
+    " d e f g ",
+    "A   V   A"
+  ],
+  "key": {
+    "A": {
+      "tag": "c:ores/allthemodium"
+    },
+    "V": {
+      "tag": "c:ores/vibranium"
+    },
+    "N": {
+      "tag": "c:ores/unobtainium"
+    },
+    "U": {
+      "item": "extendedcrafting:ultimate_singularity"
+    },
+    "S": {
+      "item": "ae2:singularity"
+    },
+    "E": {
+      "item": "ae2:quantum_entangled_singularity"
+    },
+    "H": {
+      "item": "advanced_ae:shattered_singularity"
+    },
+    "1": {
+      "type": "neoforge:components",
+      "items": "extendedcrafting:singularity",
+      "components": {
+        "extendedcrafting:singularity_id": "extendedcrafting:iron"
+      }
+    },
+    "2": {
+      "type": "neoforge:components",
+      "items": "extendedcrafting:singularity",
+      "components": {
+        "extendedcrafting:singularity_id": "extendedcrafting:copper"
+      }
+    },
+    "3": {
+      "type": "neoforge:components",
+      "items": "extendedcrafting:singularity",
+      "components": {
+        "extendedcrafting:singularity_id": "extendedcrafting:gold"
+      }
+    },
+    "4": {
+      "type": "neoforge:components",
+      "items": "extendedcrafting:singularity",
+      "components": {
+        "extendedcrafting:singularity_id": "extendedcrafting:tin"
+      }
+    },
+    "5": {
+      "type": "neoforge:components",
+      "items": "extendedcrafting:singularity",
+      "components": {
+        "extendedcrafting:singularity_id": "extendedcrafting:diamond"
+      }
+    },
+    "6": {
+      "type": "neoforge:components",
+      "items": "extendedcrafting:singularity",
+      "components": {
+        "extendedcrafting:singularity_id": "extendedcrafting:emerald"
+      }
+    },
+    "7": {
+      "type": "neoforge:components",
+      "items": "extendedcrafting:singularity",
+      "components": {
+        "extendedcrafting:singularity_id": "extendedcrafting:lapis_lazuli"
+      }
+    },
+    "8": {
+      "type": "neoforge:components",
+      "items": "extendedcrafting:singularity",
+      "components": {
+        "extendedcrafting:singularity_id": "extendedcrafting:redstone"
+      }
+    },
+    "9": {
+      "type": "neoforge:components",
+      "items": "extendedcrafting:singularity",
+      "components": {
+        "extendedcrafting:singularity_id": "extendedcrafting:coal"
+      }
+    },
+    "0": {
+      "type": "neoforge:components",
+      "items": "extendedcrafting:singularity",
+      "components": {
+        "extendedcrafting:singularity_id": "extendedcrafting:glowstone"
+      }
+    },
+    "b": {
+      "type": "neoforge:components",
+      "items": "extendedcrafting:singularity",
+      "components": {
+        "extendedcrafting:singularity_id": "extendedcrafting:aluminum"
+      }
+    },
+    "c": {
+      "type": "neoforge:components",
+      "items": "extendedcrafting:singularity",
+      "components": {
+        "extendedcrafting:singularity_id": "extendedcrafting:platinum"
+      }
+    },
+    "d": {
+      "type": "neoforge:components",
+      "items": "extendedcrafting:singularity",
+      "components": {
+        "extendedcrafting:singularity_id": "extendedcrafting:lead"
+      }
+    },
+    "e": {
+      "type": "neoforge:components",
+      "items": "extendedcrafting:singularity",
+      "components": {
+        "extendedcrafting:singularity_id": "extendedcrafting:silver"
+      }
+    },
+    "f": {
+      "type": "neoforge:components",
+      "items": "extendedcrafting:singularity",
+      "components": {
+        "extendedcrafting:singularity_id": "extendedcrafting:nickel"
+      }
+    },
+    "g": {
+      "type": "neoforge:components",
+      "items": "extendedcrafting:singularity",
+      "components": {
+        "extendedcrafting:singularity_id": "extendedcrafting:steel"
+      }
+    }
+  },
+  "result": {
+    "id": "planetcraft:black_hole"
+  }
+}

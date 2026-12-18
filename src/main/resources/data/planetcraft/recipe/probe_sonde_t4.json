@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "RBR",
+    " B "
+  ],
+  "key": {
+    "P": {
+      "item": "mekanism:atomic_disassembler"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "B": {
+      "item": "planetcraft:probe_sonde_t3"
+    }
+  },
+  "result": {
+    "id": "planetcraft:probe_sonde_t4",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "planetcraft:block/harvester_launcher_docked",
+  "textures": {
+    "body": "planetcraft:block/planetary_harvester_t2",
+    "laser": "planetcraft:block/planetary_harvester_t2_laser"
+  }
+}
